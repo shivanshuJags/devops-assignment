@@ -12,11 +12,11 @@ This project demonstrates a microservices-based application using **Node.js**, *
 
 ## 🔗 Useful Links
 
-| Description             | Link                                                               |
-| ----------------------- | ------------------------------------------------------------------ |
-| 📂 **Code Repository**  | [GitHub Repo](https://github.com/shivanshuJags/k8s-api-assignment) |
-| 🐳 **Docker Image**     | [Docker Hub](https://hub.docker.com/r/shivanshu95/api-service)     |
-| 🌐 **Live API Service** | [http://34.31.122.205.nip.io](http://34.31.122.205.nip.io)         |
+| Description             | Link                                                              |
+| ----------------------- | ----------------------------------------------------------------- |
+| 📂 **Code Repository**  | [GitHub Repo](https://github.com/shivanshuJags/devops-assignment) |
+| 🐳 **Docker Image**     | [Docker Hub](https://hub.docker.com/r/shivanshu95/api-service)    |
+| 🌐 **Live API Service** | [http://34.128.182.17.nip.io/](http://34.128.182.17.nip.io/)      |
 
 ---
 
@@ -46,24 +46,6 @@ This project demonstrates a microservices-based application using **Node.js**, *
 
 ---
 
-## 🚀 Deploy Steps (with GCP)
-
-### 1. Setup GKE Cluster (if not created):
-
-```bash
-gcloud container clusters create k8s-demo-cluster \
-  --num-nodes=2 \
-  --zone=us-central1-a
-```
-
-### 2. Authenticate kubectl with GKE
-
-```bash
-gcloud container clusters get-credentials k8s-demo-cluster --zone=us-central1-a
-```
-
----
-
 ## 📃 Deploy All Resources
 
 ```bash
@@ -76,13 +58,13 @@ kubectl apply -f k8s/api-deployment.yaml
 kubectl apply -f k8s/ingress.yaml
 ```
 
-### ✅ Seed DB with Kubernetes Job
+### Seed DB with Kubernetes Job
 
 ```bash
 kubectl apply -f k8s/job-seed-db.yaml
 ```
 
-### ✅ (Alternative) Insert from CLI
+### (Alternative) Insert from CLI
 
 ```bash
 kubectl exec -it postgres-0 -n nagp-demo -- psql -U myuser -d mydb
@@ -90,30 +72,11 @@ kubectl exec -it postgres-0 -n nagp-demo -- psql -U myuser -d mydb
 
 ---
 
-## 🔍 API Endpoints
-
 ### GET All Users
 
 ```bash
 curl http://34.31.122.205.nip.io
 ```
-
-### POST New User
-
-```bash
-curl -X POST http://34.31.122.205.nip.io \
-  -H "Content-Type: application/json" \
-  -d '{"name": "New User"}'
-```
-
----
-
-## 👨‍💼 Author
-
-**Shivanshu Sahu**  
-Email: shivanshusahu899@gmail.com  
-GitHub: [your-username](https://github.com/your-username)  
-Docker Hub: [shivanshu95](https://hub.docker.com/r/shivanshu95)
 
 ---
 
@@ -131,9 +94,13 @@ Docker Hub: [shivanshu95](https://hub.docker.com/r/shivanshu95)
 
     kubectl get services
 
-### list the deployments in the kubernetes cluster
+### list the services in the kubernetes cluster
 
-    kubectl get deployments
+    kubectl get svc
+
+### list the Ingress in the kubernetes cluster
+
+    kubectl get ingress
 
 ### describe pod, deployments, services
 
